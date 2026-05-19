@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSettings {
+  id          String   @id @default("singleton")
+  shopName    String   @default("เจริญพร COFFEE")
+  tagline     String   @default("กาแฟดี บรรยากาศอบอุ่น")
+  address     String   @default("กรุณาใส่ที่อยู่ร้านในหลังบ้าน")
+  phone       String   @default("")
+  mapEmbedUrl String   @default("https://www.google.com/maps")
+  heroImage   String   @default("/images/hero.svg")
+  aboutHtml   String   @default("<p>ยินดีต้อนรับสู่เจริญพร COFFEE</p>")
+  updatedAt   DateTime @updatedAt
+}
+
+model MenuItem {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @default("")
+  priceBaht   Int
+  category    String   @default("Coffee")
+  imageUrl    String   @default("")
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ShopDayStatus {
+  /// วันที่รูปแบบ YYYY-MM-DD (local)
+  date        String   @id
+  isOpen      Boolean
+  note        String   @default("")
+  updatedAt   DateTime @updatedAt
+}
+

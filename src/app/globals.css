@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg, #faf7f2 0%, #ffffff 40%, #faf7f2 100%);
+  color: #1f2937;
+}
+
+::selection {
+  background: rgba(174, 117, 65, 0.25);
+}
+
